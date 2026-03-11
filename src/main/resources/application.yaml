@@ -1,3 +1,35 @@
 spring:
   application:
     name: nexorasystem
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:scripts/create_tables.sql
+
+management:
+  tracing:
+    sampling:
+      probability: 0.0
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics, loggers
+      base-path: /
+      path-mapping:
+        health: actuator/health
+        metrics: actuator/metrics
+        loggers: actuator/loggers
+  endpoint:
+    health:
+      probes:
+        enabled: false
+      show-details: "always"
+  health:
+    r2dbc:
+      enabled: true
+    diskspace:
+      enabled: false
+    ping:
+      enabled: false
